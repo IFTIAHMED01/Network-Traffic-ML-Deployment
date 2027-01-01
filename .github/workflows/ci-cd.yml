@@ -1,0 +1,201 @@
+# Network Traffic ML Deployment
+# Automated Continuous Integration and Deployment
+#
+# Author: Ifti Ahmed
+#
+# Pipeline workflow:
+# 1. Install Python dependencies.
+# 2. Execute automated API tests.
+# 3. Build the Docker container image.
+# 4. Publish the image to GitHub Container Registry.
+# 5. Authenticate with Azure using OpenID Connect.
+# 6. Deploy a new Azure Container Apps revision.
+# 7. Verify deployment and application availability.
+
+name: Network Traffic ML CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: network-traffic-ml-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  IMAGE_NAME: ghcr.io/iftiahmed01/network-traffic-ml
+  AZURE_RESOURCE_GROUP: network-traffic-ml-rg
+  AZURE_CONTAINER_APP: network-traffic-ml
+
+jobs:
+
+  # ==================================================
+  # STAGE 1: CONTINUOUS INTEGRATION
+  # ==================================================
+
+  test:
+    name: Automated API Testing
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Configure Python environment
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+
+      - name: Install application dependencies
+        run: |
+          python -m pip install -r requirements-lock.txt
+
+      - name: Verify dependency compatibility
+        run: python -m pip check
+
+      - name: Execute automated API tests
+        run: python -m pytest tests/ -v
+
+
+  # ==================================================
+  # STAGE 2: CONTAINER BUILD AND PUBLICATION
+  # ==================================================
+
+  build:
+    name: Docker Build and GHCR Publication
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Authenticate with GitHub Container Registry
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io \
+            --username "${{ github.actor }}" \
+            --password-stdin
+
+      - name: Build and publish Docker image
+        run: |
+          docker buildx build \
+            --platform linux/amd64 \
+            --provenance=false \
+            --sbom=false \
+            --tag "$IMAGE_NAME:$GITHUB_SHA" \
+            --push .
+
+      - name: Remove registry credentials
+        if: always()
+        run: docker logout ghcr.io
+
+
+  # ==================================================
+  # STAGE 3: CONTINUOUS DEPLOYMENT
+  # ==================================================
+
+  deploy:
+    name: Azure Cloud Deployment
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+
+      - name: Authenticate with Microsoft Azure
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Configure Azure Container Apps CLI
+        run: |
+          az extension add --name containerapp --upgrade
+
+      - name: Deploy updated container image
+        run: |
+          SUFFIX="gh-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+
+          az containerapp update \
+            --name "$AZURE_CONTAINER_APP" \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --image "$IMAGE_NAME:$GITHUB_SHA" \
+            --revision-suffix "$SUFFIX" \
+            --output none
+
+      - name: Verify new Azure revision
+        run: |
+          EXPECTED="${AZURE_CONTAINER_APP}--gh-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+
+          for attempt in {1..30}; do
+            READY=$(az containerapp show \
+              --name "$AZURE_CONTAINER_APP" \
+              --resource-group "$AZURE_RESOURCE_GROUP" \
+              --query properties.latestReadyRevisionName \
+              --output tsv)
+
+            if [ "$READY" = "$EXPECTED" ]; then
+              echo "New revision is ready."
+              exit 0
+            fi
+
+            sleep 10
+          done
+
+          echo "Deployment readiness verification failed."
+          exit 1
+
+      - name: Verify live application health
+        run: |
+          FQDN=$(az containerapp show \
+            --name "$AZURE_CONTAINER_APP" \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --query properties.configuration.ingress.fqdn \
+            --output tsv)
+
+          curl --fail --show-error --silent \
+            --retry 12 \
+            --retry-all-errors \
+            --retry-delay 10 \
+            --max-time 30 \
+            "https://$FQDN/_stcore/health"
+
+      - name: Display deployment confirmation
+        run: |
+          echo "CI/CD pipeline completed successfully."
+          echo "Automated tests passed."
+          echo "Docker image published."
+          echo "Azure application deployed and responding."
