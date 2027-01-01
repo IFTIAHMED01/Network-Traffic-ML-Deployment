@@ -1,1146 +1,677 @@
 # Network Traffic ML Deployment
 
-An end-to-end machine learning application for encrypted network traffic and application classification, developed using Random Forest, FastAPI, Streamlit, Docker, and Microsoft Azure Container Apps.
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Random%20Forest-228B22)
+![Scikit Learn](https://img.shields.io/badge/Scikit--learn-Machine%20Learning-F7931E?logo=scikitlearn&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Frontend-FF4B4B?logo=streamlit&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Containerization-2496ED?logo=docker&logoColor=white)
+![Azure](https://img.shields.io/badge/Microsoft%20Azure-Container%20Apps-0078D4)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI%2FCD-2088FF?logo=githubactions&logoColor=white)
+![Tests](https://img.shields.io/badge/API%20Tests-21%20Passed-brightgreen)
+[![CI/CD Pipeline](https://github.com/IFTIAHMED01/Network-Traffic-ML-Deployment/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/IFTIAHMED01/Network-Traffic-ML-Deployment/actions/workflows/ci-cd.yml)
+![Status](https://img.shields.io/badge/Project%20Status-Completed-brightgreen)
 
-The project extends previous ET-BERT reproduction and feature engineering experiments by transforming network traffic classification research into a functional, tested, containerized, and cloud-deployed machine learning application.
-
-![Python](https://img.shields.io/badge/Python-3.13-blue)
-![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Random%20Forest-green)
-![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688)
-![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-red)
-![Testing](https://img.shields.io/badge/API%20Tests-21%20Passed-brightgreen)
-![Docker](https://img.shields.io/badge/Container-Docker-blue)
-![Azure](https://img.shields.io/badge/Cloud-Microsoft%20Azure-0078D4)
-![Deployment](https://img.shields.io/badge/Deployment-Live-brightgreen)
+An end-to-end machine learning application for encrypted network traffic
+and application classification, featuring optimized Random Forest models,
+a FastAPI backend, an interactive Streamlit frontend, automated API testing,
+Docker containerization, Microsoft Azure cloud deployment, and an automated
+GitHub Actions CI/CD pipeline.
 
 ---
 
 ## Live Application
 
-**Network Traffic Intelligence**
+**[Launch Network Traffic Intelligence](https://network-traffic-ml.delightfulsky-4846eca9.centralindia.azurecontainerapps.io)**
 
-[Launch Live Application](https://network-traffic-ml.delightfulsky-4846eca9.centralindia.azurecontainerapps.io)
+The application is deployed on Microsoft Azure Container Apps and accessible
+through a public HTTPS endpoint.
 
-The application is deployed using Microsoft Azure Container Apps and provides an interactive interface for encrypted network traffic and application classification.
-
-The application uses consumption-based hosting with scale-to-zero functionality. The first request following an inactive period may experience a short startup delay.
-
----
-
-## Table of Contents
-
-- Project Overview
-- Project Objectives
-- Related Projects
-- Technology Stack
-- System Architecture
-- Dataset
-- Data Preprocessing
-- Feature Engineering
-- Random Forest Model Optimization
-- Model Selection
-- Final Model Performance
-- Model Export and Integrity Verification
-- Backend Development
-- Frontend Development
-- Automated Testing
-- Docker Containerization
-- GitHub Container Registry
-- Microsoft Azure Deployment
-- Cloud Deployment Verification
-- Resource Management
-- Project Structure
-- Local Installation
-- Docker Execution
-- Application Usage
-- Limitations
-- Key Achievements
-- Skills Demonstrated
-- Future Improvements
-- Author
+The application may require additional startup time after periods of
+inactivity because Azure Container Apps is configured to scale to zero
+to minimize cloud resource consumption.
 
 ---
 
 ## 1. Project Overview
 
-Encrypted network traffic classification is an important area of cybersecurity, network intelligence, and machine learning.
+Encrypted network traffic classification is an important area of network
+security, traffic analysis, and network management.
 
-Traditional payload-based traffic inspection becomes less effective when network communications are encrypted. Flow-level statistical features provide an alternative approach for identifying traffic categories and application types without directly inspecting encrypted payload contents.
+As modern applications increasingly use encrypted communication protocols,
+traditional payload inspection becomes less effective for identifying
+network traffic and application categories.
 
-This project implements a machine learning classification system using numerical network flow characteristics from the CIC-Darknet2020 dataset.
+This project uses machine learning to classify network traffic through
+numerical network-flow characteristics rather than relying on inspection
+of decrypted packet payloads.
 
-Two classification tasks are supported:
+The project demonstrates a complete machine learning deployment lifecycle,
+from data preprocessing and model optimization to cloud-hosted inference
+and automated software delivery.
 
-1. Network traffic classification.
-2. Network application classification.
+### Project Objectives
 
-The project covers the complete machine learning development lifecycle, including:
-
-- Data preparation and preprocessing.
-- Feature engineering and feature importance analysis.
-- Random Forest model training and optimization.
-- Model comparison and selection.
-- Held-out test evaluation.
-- Model serialization and integrity verification.
-- REST API development.
-- Interactive frontend development.
-- Automated API testing.
-- Docker containerization.
-- Container registry publication.
-- Microsoft Azure cloud deployment.
-
-The deployed application demonstrates how machine learning research can be transformed into an accessible software application.
-
----
-
-## 2. Project Objectives
-
-- Develop machine learning models for encrypted network traffic classification.
-- Compare full-feature and reduced-feature Random Forest models.
-- Investigate the relationship between classification performance, feature count, training time, inference time, and model size.
-- Select suitable models for deployment based on validation performance.
-- Export reproducible machine learning artifacts.
+- Analyze numerical network-flow characteristics.
+- Perform data preprocessing and feature engineering.
+- Develop and optimize Random Forest classification models.
+- Evaluate traffic-level and application-level classification performance.
+- Export trained machine learning models as reusable artifacts.
 - Develop a REST API for model inference.
-- Build an interactive frontend for classification and visualization.
-- Validate backend functionality through automated testing.
-- Package the application into a Docker container.
-- Publish the container image to GitHub Container Registry.
-- Deploy the application to Microsoft Azure Container Apps.
-- Provide a publicly accessible machine learning demonstration.
+- Build an interactive classification dashboard.
+- Validate backend functionality using automated tests.
+- Package the application using Docker.
+- Publish container images to GitHub Container Registry.
+- Deploy the application to Microsoft Azure.
+- Implement secure, automated CI/CD using GitHub Actions.
 
 ---
 
-## 3. Related Projects
+## 2. Key Features
 
-This project represents the deployment-focused extension of earlier work involving encrypted network traffic classification.
+### Machine Learning
 
-### Research Foundation
+- Two independently trained Random Forest classification models.
+- Traffic-level classification.
+- Application-level classification.
+- Numerical feature-based inference.
+- 64 input features for each deployed model.
+- Model performance evaluation.
+- Prediction confidence estimation.
+- Class probability distributions.
+- Reusable serialized model artifacts.
 
-Previous work included:
+### Backend
 
-- ET-BERT experiment reproduction.
-- Encrypted network traffic classification.
-- Network flow feature engineering.
-- Mutual Information feature ranking.
-- Random Forest feature importance analysis.
-- Classification performance evaluation.
+- FastAPI REST API.
+- Model metadata retrieval.
+- Backend health monitoring.
+- Input schema validation.
+- Feature-order consistency.
+- Numerical input validation.
+- Missing and unexpected feature handling.
+- Invalid request handling.
+- Numerical overflow protection.
 
-ET-BERT is a transformer-based approach to encrypted traffic classification.
+### Frontend
 
-The present application deploys independently trained Random Forest classifiers using flow-level numerical features. It does not deploy or modify the original ET-BERT transformer model.
+- Interactive Streamlit dashboard.
+- Traffic and application classification selection.
+- Sample and manual network-flow input.
+- CSV-based input.
+- Model performance indicators.
+- Predicted class visualization.
+- Prediction confidence display.
+- Class probability charts and tables.
+- Backend connectivity status.
+- Raw API response inspection.
 
-### Power BI Analytics
+### Deployment and DevOps
 
-A separate Power BI project was developed to visualize classification performance and feature engineering results.
-
-Repository:
-
-[Network Traffic Power BI Analytics](https://github.com/IFTIAHMED01/Network-Traffic-Power-BI-Analytics)
-
-The Power BI dashboard and the deployed machine learning application serve complementary purposes.
-
-- Power BI provides analytical reporting and visualization.
-- The machine learning application performs interactive model inference.
-
----
-
-## 4. Technology Stack
-
-| Category | Technology |
-|---|---|
-| Programming Language | Python |
-| Machine Learning | Scikit-learn |
-| Classification Algorithm | Random Forest |
-| Feature Selection | Mutual Information and Random Forest Importance |
-| Data Processing | Pandas and NumPy |
-| Model Serialization | Joblib |
-| Model Development | Kaggle |
-| Development Environment | GitHub Codespaces |
-| Backend Framework | FastAPI |
-| Request Validation | Pydantic |
-| API Server | Uvicorn |
-| Frontend Framework | Streamlit |
-| Automated Testing | Pytest |
-| API Testing | FastAPI TestClient |
-| Containerization | Docker |
-| Container Registry | GitHub Container Registry |
-| Cloud Platform | Microsoft Azure |
-| Cloud Hosting | Azure Container Apps |
-| Version Control | Git and GitHub |
+- Reproducible Docker containerization.
+- Versioned container images.
+- GitHub Container Registry integration.
+- Microsoft Azure Container Apps deployment.
+- HTTPS-enabled public application access.
+- Automatic container scaling.
+- Automated GitHub Actions CI/CD.
+- Federated identity authentication using OIDC.
+- Automated deployment and health verification.
 
 ---
 
-## 5. System Architecture
+## 3. System Architecture
 
 ```mermaid
 flowchart TD
-    A[CIC-Darknet2020 Dataset] --> B[Data Preprocessing]
+    A[Network Traffic Dataset] --> B[Data Preprocessing]
     B --> C[Feature Engineering]
-    C --> D[Mutual Information Ranking]
-    C --> E[Random Forest Importance]
-    D --> F[Feature Selection]
-    E --> F
-    F --> G[Random Forest Model Training]
-    G --> H[Model Comparison]
-    H --> I[Optimal Model Selection]
-    I --> J[Test Evaluation]
-    J --> K[Model Export and Verification]
-    K --> L[FastAPI Backend]
-    L <--> M[Streamlit Frontend]
-    L --> N[Docker Container]
-    M --> N
-    N --> O[GitHub Container Registry]
-    O --> P[Azure Container Apps]
-    P --> Q[Public Live Application]
-```
+    C --> D[Random Forest Training and Optimization]
 
-### Deployment Architecture
-
-```mermaid
-flowchart TD
-    A[User Browser] -->|HTTPS| B[Azure Container Apps Ingress]
-    B -->|Port 8501| C[Streamlit Frontend]
-    C -->|Local REST API - Port 8000| D[FastAPI Backend]
     D --> E[Traffic Classification Model]
     D --> F[Application Classification Model]
-    D --> G[Model Metadata and Feature Schema]
-    E --> H[Classification Results]
-    F --> H
-    H --> D
-    D --> C
+
+    E --> G[Serialized Model Artifacts]
+    F --> G
+
+    G --> H[FastAPI Backend]
+    H <--> I[Streamlit Frontend]
+
+    H --> J[Automated API Testing]
+    I --> K[Docker Container]
+    H --> K
+
+    K --> L[GitHub Container Registry]
+    L --> M[Microsoft Azure Container Apps]
+    M --> N[Public HTTPS Application]
+
+    O[GitHub Actions CI/CD] --> J
+    O --> L
+    O --> M
 ```
-
-The FastAPI backend and Streamlit frontend run inside the same Docker container.
-
-Azure exposes the Streamlit interface through HTTPS, while the backend communicates internally with the frontend.
-
-The FastAPI inference service does not require a separately exposed public port.
 
 ---
 
-## 6. Dataset
+## 4. Dataset
 
-The machine learning experiments use the CIC-Darknet2020 dataset.
+The project is based on numerical network-flow characteristics associated
+with encrypted network traffic and application classification.
 
-The dataset contains numerical network flow characteristics representing encrypted and non-encrypted communication patterns.
+The dataset contains statistical characteristics of network communications
+that can be used for machine learning-based classification.
 
-### Dataset Summary
+### Dataset Characteristics
 
-| Metric | Value |
+Network-flow information includes categories such as:
+
+- Flow-related statistics.
+- Packet-length characteristics.
+- Inter-arrival time statistics.
+- Forward and backward traffic characteristics.
+- Packet and byte transmission rates.
+- Active and idle flow characteristics.
+- Transmission-related numerical measurements.
+
+The exact input feature definitions and expected ordering for the deployed
+models are maintained in the model metadata artifacts.
+
+### Classification Tasks
+
+The project supports two supervised machine learning tasks:
+
+1. Network Traffic Classification
+2. Application Classification
+
+---
+
+## 5. Data Preprocessing
+
+Data preprocessing was performed to prepare numerical network-flow
+information for machine learning experiments.
+
+The preprocessing workflow includes:
+
+- Dataset inspection.
+- Data-quality verification.
+- Numerical feature identification.
+- Missing and invalid value handling.
+- Classification label preparation.
+- Feature consistency verification.
+- Preparation of training, validation, and testing datasets.
+
+The preprocessing and model optimization experiments are documented in
+the project notebook.
+
+[Model Optimization Notebook](notebooks/darknet-ml-model-optimization.ipynb)
+
+---
+
+## 6. Feature Engineering
+
+Feature engineering was performed to identify suitable numerical
+network-flow characteristics for classification.
+
+The objective was to improve predictive performance while maintaining
+a practical feature representation for deployment.
+
+The final deployed models use:
+
+| Model | Numerical Features |
 |---|---:|
-| Processed Dataset Records | 141,530 |
-| Original Numerical Features | 79 |
-| Constant Features Removed | 15 |
-| Usable Numerical Features | 64 |
-| Reduced Feature Set | 10 |
-| Classification Tasks | 2 |
+| Traffic Classification | 64 |
+| Application Classification | 64 |
 
-### Training, Validation, and Testing Partitions
+The backend maintains consistent feature ordering between model training
+and inference.
 
-| Partition | Records |
+Feature metadata is stored separately from the trained model files to
+support reproducible predictions and input validation.
+
+---
+
+## 7. Machine Learning Models
+
+Random Forest was selected as the final machine learning algorithm for
+both classification tasks.
+
+Random Forest is an ensemble learning algorithm that combines multiple
+decision trees to generate classification predictions.
+
+### Reasons for Using Random Forest
+
+- Suitable for structured numerical datasets.
+- Capable of modeling nonlinear relationships.
+- Supports multiclass classification.
+- Provides class probability estimates.
+- Supports feature importance analysis.
+- Does not require a GPU for deployed inference.
+- Can be serialized and integrated into a web application.
+
+### Deployed Models
+
+| Classification Task | Model Identifier | Algorithm | Features | Classes |
+|---|---|---|---:|---:|
+| Traffic Classification | `rf_traffic_64` | Random Forest | 64 | 4 |
+| Application Classification | `rf_application_64` | Random Forest | 64 | 8 |
+
+---
+
+## 8. Traffic Classification
+
+The traffic classification model identifies the general category of
+network traffic represented by an input network flow.
+
+### Supported Classes
+
+| Class | Description |
+|---|---|
+| Non-Tor | Traffic belonging to the dataset's Non-Tor category |
+| NonVPN | Traffic belonging to the dataset's NonVPN category |
+| Tor | Traffic belonging to the dataset's Tor category |
+| VPN | Traffic belonging to the dataset's VPN category |
+
+The categories correspond to the labels used during model training.
+
+The model generates:
+
+- Predicted traffic class.
+- Estimated prediction confidence.
+- Probability distribution across supported classes.
+- Number of input features used.
+
+---
+
+## 9. Application Classification
+
+The application classification model predicts the general application
+category associated with a network flow.
+
+### Supported Classes
+
+| Class | Description |
+|---|---|
+| Browsing | Web browsing activity |
+| Audio-Streaming | Audio streaming activity |
+| Video-Streaming | Video streaming activity |
+| Chat | Messaging and chat activity |
+| Email | Email communication |
+| File-Transfer | File transfer activity |
+| P2P | Peer-to-peer traffic |
+| VOIP | Voice-over-IP communication |
+
+The application classification model uses 64 numerical features and
+predicts one of eight supported application categories.
+
+---
+
+## 10. Model Optimization
+
+Model optimization experiments were performed to select suitable
+Random Forest configurations for both classification tasks.
+
+The optimization workflow involved:
+
+1. Preparing numerical network-flow features.
+2. Training candidate Random Forest models.
+3. Comparing candidate model configurations.
+4. Evaluating model performance.
+5. Selecting suitable final models.
+6. Exporting the selected model artifacts.
+7. Preparing classification metadata and sample inputs.
+8. Integrating the optimized models into the inference API.
+
+Model comparisons and selected-model evaluation results are available
+in the artifacts directory.
+
+[Random Forest Model Comparison](artifacts/metrics/random_forest_model_comparison.csv)
+
+---
+
+## 11. Model Evaluation
+
+The selected models were evaluated using held-out test data.
+
+### Traffic Classification Performance
+
+| Evaluation Metric | Result |
 |---|---:|
-| Training | 113,201 |
-| Validation | 14,167 |
-| Testing | 14,162 |
-| Total | 141,530 |
+| Test Accuracy | 98.69% |
+| Macro F1 Score | 97.07% |
+| Numerical Input Features | 64 |
+| Classification Classes | 4 |
 
-The training dataset was used for model fitting.
+### Application Classification Performance
 
-The validation dataset was used for model comparison and selection.
-
-The held-out testing dataset was used for final performance evaluation.
-
-### Network Traffic Classification Classes
-
-- Non-Tor
-- NonVPN
-- Tor
-- VPN
-
-### Network Application Classification Classes
-
-- Audio-Streaming
-- Browsing
-- Chat
-- Email
-- File-Transfer
-- P2P
-- VOIP
-- Video-Streaming
-
----
-
-## 7. Data Preprocessing
-
-The preprocessing stage prepares network flow characteristics for model development.
-
-### Preprocessing Workflow
-
-1. Load the network traffic dataset.
-2. Identify numerical input features.
-3. Prepare traffic and application classification labels.
-4. Establish training, validation, and testing partitions.
-5. Identify constant numerical features.
-6. Remove constant features.
-7. Handle missing numerical values.
-8. Preserve the feature schema across all partitions.
-9. Export preprocessing summaries.
-
-### Constant Feature Removal
-
-A total of 15 constant features were removed from the original numerical feature set.
-
-| Metric | Value |
+| Evaluation Metric | Result |
 |---|---:|
-| Original Numerical Features | 79 |
-| Constant Features Removed | 15 |
-| Remaining Features | 64 |
-| Feature Reduction | 18.99% |
+| Test Accuracy | 90.40% |
+| Numerical Input Features | 64 |
+| Classification Classes | 8 |
 
-After preprocessing, no missing numerical values remained in the training, validation, or testing partitions.
+The complete recorded evaluation metrics are available in the
+project's model evaluation artifacts.
 
-Training-derived imputation statistics were used to maintain consistency between model development and inference.
+### Evaluation Artifacts
 
----
+- [Selected Model Test Metrics](artifacts/metrics/selected_model_test_metrics.csv)
+- [Traffic Classification Report](artifacts/metrics/traffic_test_classification_report.csv)
+- [Traffic Confusion Matrix](artifacts/metrics/traffic_test_confusion_matrix.csv)
+- [Application Classification Report](artifacts/metrics/application_test_classification_report.csv)
+- [Application Confusion Matrix](artifacts/metrics/application_test_confusion_matrix.csv)
+- [Random Forest Model Comparison](artifacts/metrics/random_forest_model_comparison.csv)
 
-## 8. Feature Engineering
+### Evaluation Considerations
 
-Feature engineering was performed to investigate the importance of network flow characteristics.
+Reported test accuracy and F1 scores represent performance on the
+held-out experimental test dataset.
 
-Two complementary feature ranking approaches were used.
-
-### 8.1 Mutual Information
-
-Mutual Information measures the statistical dependency between an input feature and a classification target.
-
-It helps identify features that provide useful information about the target class.
-
-Mutual Information is a feature selection technique rather than a standalone classification algorithm.
-
-### 8.2 Random Forest Feature Importance
-
-Random Forest feature importance measures the contribution of individual features to model decision-making.
-
-The resulting importance scores provide an alternative method for ranking numerical network flow characteristics.
-
-### 8.3 Combined Feature Ranking
-
-Mutual Information rankings and Random Forest importance rankings were combined through average ranking.
-
-The combined ranking was used to recover the top 10 features for each classification task.
-
-### Traffic Classification: Selected Features
-
-| Rank | Feature |
-|---:|---|
-| 1 | Packet Length Mean |
-| 2 | Average Packet Size |
-| 3 | FWD Init Win Bytes |
-| 4 | Flow IAT Max |
-| 5 | Flow IAT Min |
-| 6 | Idle Max |
-| 7 | Flow Duration |
-| 8 | Flow IAT Mean |
-| 9 | Total Length of Fwd Packet |
-| 10 | Fwd Packets/s |
-
-### Application Classification: Selected Features
-
-| Rank | Feature |
-|---:|---|
-| 1 | Dst Port |
-| 2 | Idle Max |
-| 3 | Src Port |
-| 4 | Idle Mean |
-| 5 | Flow IAT Max |
-| 6 | Idle Min |
-| 7 | Flow Duration |
-| 8 | Fwd Packets/s |
-| 9 | Flow IAT Mean |
-| 10 | Fwd IAT Max |
-
-### Feature Reduction
-
-Reducing the original 79 numerical features to 10 features represents an 87.34% reduction.
-
-Reducing the 64 usable numerical features to 10 features represents an 84.38% reduction.
-
-The reduced feature sets were subsequently evaluated against the full usable feature sets.
+They should not be interpreted as guaranteed performance on every
+unseen network environment or network-flow distribution.
 
 ---
 
-## 9. Random Forest Model Optimization
+## 12. Model Serialization and Artifacts
 
-Random Forest was selected for the deployment experiment because it provides an effective classification approach for structured numerical data and supports CPU-based inference.
+The selected Random Forest models are exported using Joblib.
 
-Four candidate models were trained.
+### Serialized Models
 
-| Model | Classification Task | Features |
-|---|---|---:|
-| rf_traffic_64 | Traffic | 64 |
-| rf_traffic_10 | Traffic | 10 |
-| rf_application_64 | Application | 64 |
-| rf_application_10 | Application | 10 |
+| Artifact | Purpose |
+|---|---|
+| `rf_traffic_64.joblib` | Traffic classification inference |
+| `rf_application_64.joblib` | Application classification inference |
 
-All candidate models were evaluated using consistent dataset partitions.
+Additional artifacts include:
 
-### Validation Performance
-
-| Model | Accuracy | Macro F1 | Weighted F1 |
-|---|---:|---:|---:|
-| rf_traffic_64 | 98.57% | 96.84% | 98.57% |
-| rf_traffic_10 | 97.79% | 95.12% | 97.79% |
-| rf_application_64 | 90.36% | 81.20% | 90.59% |
-| rf_application_10 | 89.29% | 79.63% | 89.50% |
-
-### Computational Comparison
-
-| Model | Training Time | Median Single Prediction | Model Size |
-|---|---:|---:|---:|
-| rf_traffic_64 | 14.72 s | 37.00 ms | 7.90 MiB |
-| rf_traffic_10 | 9.38 s | 37.66 ms | 10.41 MiB |
-| rf_application_64 | 18.22 s | 27.49 ms | 28.31 MiB |
-| rf_application_10 | 11.57 s | 36.81 ms | 30.84 MiB |
-
-The reduced-feature models required less training time.
-
-However, reducing the number of input features did not necessarily reduce the serialized model size or improve single-prediction latency.
-
-This demonstrates the importance of evaluating multiple deployment-related metrics rather than using feature count alone as an optimization criterion.
-
----
-
-## 10. Optimal Model Selection
-
-The full-feature models were selected for deployment based on their superior validation performance.
-
-### Traffic Classification
-
-Selected Model:
-
-```text
-rf_traffic_64
-```
-
-Validation Macro F1 improvement over the reduced-feature model:
-
-```text
-1.72 percentage points
-```
-
-### Application Classification
-
-Selected Model:
-
-```text
-rf_application_64
-```
-
-Validation Macro F1 improvement over the reduced-feature model:
-
-```text
-1.57 percentage points
-```
-
-Both selected models use the 64 usable numerical network flow features.
-
-The final deployment decision balances classification performance, model size, computational requirements, and inference suitability.
-
----
-
-## 11. Final Model Performance
-
-The selected models were evaluated using the held-out testing dataset.
-
-| Metric | Traffic Classification | Application Classification |
-|---|---:|---:|
-| Selected Model | rf_traffic_64 | rf_application_64 |
-| Input Features | 64 | 64 |
-| Output Classes | 4 | 8 |
-| Test Samples | 14,162 | 14,162 |
-| Test Accuracy | 98.69% | 90.40% |
-| Macro F1 Score | 97.07% | 81.49% |
-| Weighted F1 Score | 98.69% | 90.63% |
-| Balanced Accuracy | 96.62% | 83.24% |
-
-The results demonstrate strong traffic classification performance and comparatively greater difficulty in distinguishing between application categories.
-
-Macro F1 and balanced accuracy provide additional insights into performance across classes with different levels of representation.
-
-Confusion matrices and detailed classification reports are included in the deployment artifacts.
-
----
-
-## 12. Model Export and Integrity Verification
-
-The selected Random Forest models were serialized using Joblib.
-
-### Exported Models
-
-```text
-rf_traffic_64.joblib
-rf_application_64.joblib
-```
-
-### Deployment Artifacts
-
-The exported deployment bundle contains:
-
-- Trained Random Forest models.
 - Model metadata.
-- Feature schemas.
-- Class mappings.
-- Sample prediction inputs.
-- Model comparison metrics.
-- Final test metrics.
+- Sample network-flow inputs.
 - Classification reports.
 - Confusion matrices.
-- Artifact inventory.
+- Model comparison results.
+- Model inventory.
 
-### Verification Procedures
+The deployed application loads the existing trained models and does
+not require retraining during application startup.
 
-The exported artifacts were validated through:
+### Artifact Locations
 
-- SHA-256 checksum verification.
-- Model serialization verification.
-- Feature schema verification.
-- Class mapping verification.
-- Prediction consistency verification.
-- Deployment archive integrity verification.
+```text
+artifacts/
+├── artifact_inventory.csv
+├── model_metadata.json
+├── sample_inputs.json
+├── metrics/
+└── models/
+    ├── rf_traffic_64.joblib
+    └── rf_application_64.joblib
+```
 
-| Verification | Result |
-|---|---|
-| Traffic Model Integrity | Passed |
-| Application Model Integrity | Passed |
-| Feature Schema Validation | Passed |
-| Class Mapping Validation | Passed |
-| Prediction Consistency | Passed |
-| Archive Integrity | Passed |
-
-The deployment bundle was exported from Kaggle and transferred to GitHub Codespaces for application development.
+Only trusted model artifacts should be loaded because serialized
+Python objects may execute code during deserialization.
 
 ---
 
-## 13. Backend Development
+## 13. FastAPI Backend
 
-The backend was developed using FastAPI.
+FastAPI provides the inference and application service layer.
 
-It provides a REST API that connects the trained machine learning models to external applications.
+The backend is responsible for:
 
-### Backend Responsibilities
+- Loading serialized machine learning models.
+- Maintaining model metadata.
+- Accepting classification requests.
+- Validating numerical input features.
+- Maintaining the expected feature order.
+- Executing model inference.
+- Returning predicted classes.
+- Returning prediction confidence.
+- Returning class probabilities.
+- Handling invalid requests.
+- Providing application health information.
 
-1. Locate deployment artifacts.
-2. Load model metadata.
-3. Verify SHA-256 checksums.
-4. Deserialize trained models.
-5. Validate feature schemas.
-6. Validate class mappings.
-7. Receive prediction requests.
-8. Validate numerical input values.
-9. Preserve the original feature ordering.
-10. Perform Random Forest inference.
-11. Calculate prediction confidence and class probabilities.
-12. Return structured JSON responses.
+### Backend Implementation
 
-### API Endpoints
+[backend/main.py](backend/main.py)
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | / | API information |
-| GET | /health | Backend and model health |
-| GET | /models | Model metadata |
-| POST | /predict/traffic | Traffic classification |
-| POST | /predict/application | Application classification |
+### REST API Capabilities
 
-### API Documentation
+| Capability | Description |
+|---|---|
+| Root Endpoint | Provides API service information |
+| Health Endpoint | Reports backend health |
+| Model Metadata | Provides model and feature information |
+| Traffic Prediction | Executes traffic classification |
+| Application Prediction | Executes application classification |
 
-FastAPI provides automatically generated interactive documentation.
-
-When running the backend locally:
+The complete API schema and endpoint definitions can be accessed through
+FastAPI's interactive OpenAPI documentation when running the backend locally.
 
 ```text
 http://localhost:8000/docs
 ```
 
-### Request Validation
+Alternative API documentation:
 
-The backend validates:
+```text
+http://localhost:8000/redoc
+```
 
-- Classification task names.
-- Required input features.
-- Unexpected features.
-- Numerical data types.
-- Missing numerical values.
-- Unsupported numerical ranges.
-- Unexpected request fields.
-- Request body structure.
-
-Invalid requests return appropriate HTTP error responses.
-
-The backend performs inference only. Model training and optimization are conducted separately in the model development notebook.
+The deployed public application exposes the Streamlit interface.
+The backend is accessed internally by the frontend within the container.
 
 ---
 
-## 14. Frontend Development
+## 14. Input Validation and Error Handling
 
-The interactive frontend was developed using Streamlit.
+The backend implements validation mechanisms to improve inference reliability.
 
-The application is titled:
+Validation includes:
 
-**Network Traffic Intelligence**
+- Required feature verification.
+- Unexpected feature rejection.
+- Numerical feature type validation.
+- Feature-order consistency.
+- Missing numerical value handling.
+- Numerical overflow protection.
+- Unsupported classification task handling.
+- Unexpected request field rejection.
+- Missing request body handling.
 
-### Frontend Features
+These validation mechanisms are covered by automated API tests.
 
-- Backend health monitoring.
-- Traffic classification.
-- Application classification.
+Input validation reduces failures caused by invalid requests but does
+not guarantee that every valid numerical input represents a realistic
+network flow.
+
+---
+
+## 15. Streamlit Frontend
+
+The frontend is implemented using Streamlit and provides an interactive
+network traffic intelligence dashboard.
+
+### Application Interface
+
+The dashboard provides:
+
+- Backend connectivity status.
+- Classification task selection.
+- Selected model information.
 - Model performance metrics.
-- Available class information.
-- Sample input loading.
-- Manual numerical feature modification.
-- CSV input support.
-- Classification predictions.
+- Available classification classes.
+- Network-flow input controls.
+- Sample and manual input.
+- CSV input.
+- Classification execution.
+- Predicted class.
 - Prediction confidence.
-- Class probability visualization.
-- Structured result tables.
+- Class probability distribution.
 - Raw API response inspection.
+
+### Frontend Implementation
+
+[frontend/app.py](frontend/app.py)
 
 ### Classification Workflow
 
 ```mermaid
 flowchart TD
-    A[Select Classification Task] --> B[Choose Input Method]
-    B --> C[Sample or Manual Input]
-    B --> D[CSV Input]
-    C --> E[Run Classification]
-    D --> E
-    E --> F[FastAPI Request]
-    F --> G[Random Forest Prediction]
-    G --> H[Predicted Class]
-    G --> I[Prediction Confidence]
-    G --> J[Class Probabilities]
+    A[Open Dashboard] --> B[Select Classification Task]
+    B --> C[Choose Input Method]
+    C --> D[Provide Network Flow Features]
+    D --> E[Run Classification]
+    E --> F[FastAPI Model Inference]
+    F --> G[Predicted Class]
+    F --> H[Prediction Confidence]
+    F --> I[Class Probability Distribution]
 ```
 
-### Frontend Configuration
+### Prediction Confidence
 
-The application uses a customized Streamlit theme defined in:
+Prediction confidence represents the highest estimated class probability
+returned by the selected Random Forest model.
 
-```text
-.streamlit/config.toml
-```
-
-The frontend communicates with the backend through the internal REST API.
+Confidence should not be interpreted as a guarantee that the prediction
+is correct.
 
 ---
 
-## 15. Automated Testing
+## 16. Automated Software Testing
 
-Automated backend testing was implemented using Pytest and FastAPI TestClient.
+Automated API testing was implemented using pytest and FastAPI TestClient.
 
-The test suite validates application functionality, model consistency, request handling, and error responses.
+The test suite validates backend functionality, input validation,
+inference behavior, and error handling.
 
 ### Test Coverage
 
 | Test Category | Test Cases | Result |
 |---|---:|---|
-| API Information and Health | 2 | Passed |
-| Model Metadata | 2 | Passed |
-| Sample Predictions | 2 | Passed |
-| Feature Order Consistency | 2 | Passed |
-| Missing Numerical Values | 2 | Passed |
-| Unknown Classification Task | 1 | Passed |
-| Missing Required Features | 2 | Passed |
-| Unexpected Features | 2 | Passed |
-| Numerical Overflow | 2 | Passed |
-| Invalid Feature Types | 2 | Passed |
-| Unexpected Request Field | 1 | Passed |
-| Missing Request Body | 1 | Passed |
-| Total | 21 | Passed |
+| Root endpoint | 1 | Passed |
+| Health endpoint | 1 | Passed |
+| Model metadata | 2 | Passed |
+| Sample predictions | 2 | Passed |
+| Feature-order consistency | 2 | Passed |
+| Missing numerical values | 2 | Passed |
+| Unknown classification task | 1 | Passed |
+| Missing required features | 2 | Passed |
+| Unexpected features | 2 | Passed |
+| Numerical overflow | 2 | Passed |
+| Invalid feature types | 2 | Passed |
+| Unexpected request field | 1 | Passed |
+| Missing request body | 1 | Passed |
+| **Total** | **21** | **21 Passed** |
 
-### Final Test Results
+### Test Results
 
-```text
-21 passed
-0 failed
-```
+| Metric | Result |
+|---|---:|
+| Total Tests | 21 |
+| Passed | 21 |
+| Failed | 0 |
+| Test Pass Rate | 100% |
 
-The final recorded test execution completed in approximately 2.38 seconds.
+A dependency-level Starlette deprecation warning was observed during
+testing. It did not prevent successful test execution.
 
-A dependency deprecation warning remained but did not affect test execution.
+### Test Implementation
 
-### Test Execution
+[tests/test_api.py](tests/test_api.py)
+
+### Test Reports
+
+- [API Test Results](reports/api_test_results.txt)
+- [JUnit XML Test Results](reports/api_test_results.xml)
+
+### Execute Tests
 
 ```bash
 python -m pytest tests/ -v
 ```
 
-### Test Reports
+Generate a JUnit XML report:
 
-The generated test reports are available in:
-
-```text
-reports/api_test_results.txt
-reports/api_test_results.xml
+```bash
+python -m pytest tests/ -v \
+  --junitxml=reports/api_test_results.xml
 ```
 
-Manual frontend verification was also performed to validate classification functionality and backend communication.
+The automated test suite is also executed as part of the CI/CD pipeline.
 
 ---
 
-## 16. Docker Containerization
+## 17. Technology Stack
 
-Docker was used to package the backend, frontend, trained models, dependencies, and application configuration into a portable container image.
+### Programming and Machine Learning
 
-### Containerized Components
-
-- Python runtime.
-- FastAPI backend.
-- Uvicorn API server.
-- Streamlit frontend.
-- Random Forest models.
-- Model metadata and metrics.
-- Application configuration.
-- Locked Python dependencies.
-- Startup script.
-
-### Docker Configuration
-
-The Dockerfile uses a lightweight Python 3.13.18 base image.
-
-The application runs under a non-root container user.
-
-A startup script initializes both application services.
-
-```text
-start.sh
-```
-
-### Build the Docker Image
-
-```bash
-docker build -t network-traffic-ml:1.0 .
-```
-
-### Run the Docker Container
-
-```bash
-docker run -d \
-  --name network-traffic-ml \
-  -p 8501:8501 \
-  network-traffic-ml:1.0
-```
-
-### Open the Application
-
-```text
-http://localhost:8501
-```
-
-### Verify Container Status
-
-```bash
-docker ps
-```
-
-### Inspect Container Logs
-
-```bash
-docker logs network-traffic-ml
-```
-
-### Monitor Resource Usage
-
-```bash
-docker stats network-traffic-ml
-```
-
-### Stop the Container
-
-```bash
-docker stop network-traffic-ml
-```
-
-### Recorded Docker Resource Usage
-
-| Metric | Observed Value |
-|---|---:|
-| CPU Usage | 0.51% |
-| Memory Usage | 596.2 MiB |
-| Local Image Disk Usage | 1.27 GB |
-
-These resource measurements were taken during local container testing in GitHub Codespaces.
-
-Actual resource consumption varies according to workload and hosting infrastructure.
-
-### Container Verification
-
-- Docker image build: Passed.
-- Container health verification: Passed.
-- Backend initialization: Passed.
-- Traffic classification: Passed.
-- Application classification: Passed.
-
----
-
-## 17. GitHub Container Registry Publication
-
-The Docker image was published to GitHub Container Registry (GHCR).
-
-GHCR provides a centralized registry from which the cloud hosting platform can retrieve the application's container image.
-
-### Published Container Image
-
-```text
-ghcr.io/iftiahmed01/network-traffic-ml:1.0
-```
-
-### Image Architecture
-
-```text
-linux/amd64
-```
-
-### Container Package
-
-[GitHub Container Packages](https://github.com/IFTIAHMED01?tab=packages)
-
-### Publication Workflow
-
-1. Verify the Docker image.
-2. Confirm Linux AMD64 compatibility.
-3. Generate a temporary GitHub personal access token.
-4. Authenticate Docker with GHCR.
-5. Assign the registry-compatible image tag.
-6. Publish the Docker image.
-7. Configure package visibility.
-8. Verify anonymous registry access.
-9. Remove temporary authentication credentials.
-10. Revoke the temporary access token.
-
-### Verify Image Architecture
-
-```bash
-docker image inspect network-traffic-ml:1.0 \
-  --format='{{.Os}}/{{.Architecture}}'
-```
-
-### Tag the Image
-
-```bash
-docker tag network-traffic-ml:1.0 \
-  ghcr.io/iftiahmed01/network-traffic-ml:1.0
-```
-
-### Authenticate with GHCR
-
-A temporary GitHub classic personal access token with package publishing permissions was used.
-
-```bash
-read -rsp "Enter GitHub access token: " GHCR_TOKEN
-echo
-
-echo "$GHCR_TOKEN" | docker login ghcr.io \
-  -u IFTIAHMED01 --password-stdin
-
-unset GHCR_TOKEN
-```
-
-No access tokens are stored in the repository.
-
-### Publish the Image
-
-```bash
-docker push --platform linux/amd64 \
-  ghcr.io/iftiahmed01/network-traffic-ml:1.0
-```
-
-### Registry Troubleshooting
-
-The initial Docker push successfully uploaded the image layers but encountered a registry denial during the final publishing operation.
-
-The original Docker build included an OCI image index and build attestations.
-
-Publishing the specific Linux AMD64 platform manifest resolved the issue.
-
-This approach published the application image without including the additional image index and build attestations.
-
-### Published Image Digest
-
-```text
-sha256:f2aa2a5be5c0b8565f82491267637f52c28165dc9c34606395f3a28f57f4ca84
-```
-
-### Anonymous Access Verification
-
-The container package was configured for public access.
-
-```bash
-docker logout ghcr.io
-
-docker manifest inspect \
-  ghcr.io/iftiahmed01/network-traffic-ml:1.0
-```
-
-The image manifest was successfully retrieved without Docker authentication.
-
-The temporary GitHub access token was subsequently revoked.
-
----
-
-## 18. Microsoft Azure Cloud Deployment
-
-The containerized application was successfully deployed using Microsoft Azure Container Apps on January 1, 2027.
-
-Azure Container Apps provides a managed hosting environment for containerized applications without requiring direct management of virtual machines or Kubernetes infrastructure.
-
-### Azure Services and Resources
-
-| Service | Purpose |
+| Technology | Purpose |
 |---|---|
-| Azure for Students | Cloud subscription |
-| Azure Resource Group | Resource organization |
-| Azure Container Apps Environment | Container hosting environment |
-| Azure Container App | Application execution |
-| Azure Container Apps Ingress | Public HTTPS access |
-| Azure Scaling Configuration | Resource allocation management |
+| Python | Application development |
+| Scikit-learn | Machine learning and model inference |
+| Random Forest | Multiclass classification |
+| Pandas | Data processing |
+| NumPy | Numerical computation |
+| Joblib | Model serialization |
+| Jupyter Notebook | Model development and experimentation |
+| Kaggle | Machine learning experimentation environment |
 
-### Deployment Configuration
+### Application Development
 
-| Setting | Value |
+| Technology | Purpose |
 |---|---|
-| Subscription | Azure for Students |
-| Resource Group | network-traffic-ml-rg |
-| Container App | network-traffic-ml |
-| Container Apps Environment | network-traffic-ml-env |
-| Azure Region | Central India |
-| Deployment Source | Existing Container Image |
-| Container Registry | GitHub Container Registry |
-| Registry Visibility | Public |
-| Container Image Version | 1.0 |
-| Workload Profile | Consumption |
-| Recommended CPU Allocation | 1 vCPU |
-| Recommended Memory Allocation | 2 GiB |
-| GPU | Not Required |
-| Ingress | External |
-| Ingress Type | HTTP |
-| Transport | Auto |
-| Public Endpoint | HTTPS |
-| Target Port | 8501 |
-| Additional TCP Ports | None |
-| Minimum Replicas | 0 |
-| Maximum Replicas | 1 |
-| Cooldown Period | 300 seconds |
-| Polling Interval | 30 seconds |
-| Zone Redundancy | Disabled |
+| FastAPI | REST API backend |
+| Pydantic | Input validation |
+| Uvicorn | ASGI application server |
+| Streamlit | Interactive frontend |
+| OpenAPI | REST API documentation |
+| HTTP/JSON | Application communication |
 
-### Deployment Procedure
+### Software Quality Assurance
 
-#### Step 1: Azure Account Preparation
-
-An Azure for Students subscription was activated to provide educational cloud credits for application deployment and experimentation.
-
-#### Step 2: Prepare the Container Image
-
-The existing Docker image was verified for compatibility with Azure Container Apps.
-
-The image was published to GitHub Container Registry under version 1.0.
-
-#### Step 3: Create the Resource Group
-
-A dedicated resource group was configured:
-
-```text
-network-traffic-ml-rg
-```
-
-The resource group provides centralized organization and management of application resources.
-
-#### Step 4: Configure the Container Apps Environment
-
-A dedicated Container Apps environment was configured:
-
-```text
-network-traffic-ml-env
-```
-
-The Central India region was selected for hosting.
-
-The Consumption workload profile was used to support on-demand resource allocation.
-
-The monitoring configuration was set to avoid persistent log storage where possible.
-
-#### Step 5: Configure the Container App
-
-A container app named:
-
-```text
-network-traffic-ml
-```
-
-was configured using the published GHCR image.
-
-The existing Docker startup configuration was preserved without introducing additional command overrides or unnecessary environment variables.
-
-#### Step 6: Configure Application Ingress
-
-External HTTP ingress was enabled.
-
-The target container port was configured as:
-
-```text
-8501
-```
-
-This exposes the Streamlit application through Azure's public HTTPS endpoint.
-
-The FastAPI backend continues to communicate internally through port 8000.
-
-Additional TCP ports were not exposed.
-
-#### Step 7: Apply Resource Tags
-
-The following tags were configured to support resource organization and ownership.
-
-| Tag | Value |
+| Technology | Purpose |
 |---|---|
-| Project | Network-Traffic-ML-Deployment |
-| Environment | Demo |
-| Owner | Ifti-Ahmed |
-| Purpose | Portfolio |
-| Technology | Machine-Learning |
+| pytest | Automated testing |
+| FastAPI TestClient | API testing |
+| JUnit XML | Machine-readable test reports |
+| GitHub Actions | Automated test execution |
 
-#### Step 8: Validate and Deploy
+### Cloud and DevOps
 
-Azure validated the application configuration.
-
-The deployment was submitted through the Azure Portal.
-
-Azure retrieved the published container image from GHCR and initialized the application within the managed Container Apps environment.
-
-The deployment completed successfully.
-
-#### Step 9: Access the Public Application
-
-Azure generated a public HTTPS application endpoint.
-
-[Open Network Traffic Intelligence](https://network-traffic-ml.delightfulsky-4846eca9.centralindia.azurecontainerapps.io)
-
-#### Step 10: Verify Classification Functionality
-
-Both classification tasks were tested through the deployed Streamlit interface.
-
-The frontend successfully communicated with the backend, and the trained Random Forest models performed inference within the Azure-hosted container.
-
-#### Step 11: Configure Scaling
-
-The application was configured with a minimum replica count of zero and a maximum replica count of one.
-
-This configuration supports resource conservation when the application is inactive.
+| Technology | Purpose |
+|---|---|
+| Git | Version control |
+| GitHub | Source code management |
+| GitHub Codespaces | Cloud development environment |
+| Docker | Application containerization |
+| Docker Buildx | Container image building |
+| GitHub Container Registry | Docker image publication |
+| Microsoft Azure | Cloud hosting |
+| Azure Container Apps | Managed container deployment |
+| Azure CLI | Cloud deployment automation |
+| Microsoft Entra ID | Identity management |
+| OpenID Connect (OIDC) | Federated authentication |
+| Azure RBAC | Resource-level authorization |
+| GitHub Actions | CI/CD automation |
+| HTTPS | Secure public application access |
 
 ---
 
-## 19. Cloud Deployment Verification
-
-The deployed application was tested through its public Azure URL.
-
-### Verification Results
-
-| Verification | Result |
-|---|---|
-| Azure Resource Deployment | Passed |
-| GHCR Image Retrieval | Passed |
-| Container Initialization | Passed |
-| Public Application Access | Passed |
-| HTTPS Access | Passed |
-| Streamlit Frontend Startup | Passed |
-| FastAPI Backend Availability | Passed |
-| Traffic Classification | Passed |
-| Application Classification | Passed |
-
-### Expected Default Sample Results
-
-The following reference predictions were obtained during application verification.
-
-| Classification Task | Predicted Class | Confidence |
-|---|---|---:|
-| Traffic Classification | Non-Tor | 99.66% |
-| Application Classification | Browsing | 43.94% |
-
-Prediction confidence represents the highest estimated class probability returned by the model.
-
-It should not be interpreted as a guarantee of prediction correctness.
-
-### Deployment Status
-
-```text
-Azure Deployment: SUCCESSFUL
-Frontend Availability: VERIFIED
-Backend Communication: VERIFIED
-Traffic Classification: PASSED
-Application Classification: PASSED
-```
-
-The Azure deployment operates independently of GitHub Codespaces.
-
-Stopping the development environment does not stop the deployed cloud application.
-
----
-
-## 20. Resource Management and Cost Optimization
-
-The deployment was designed as a lightweight portfolio demonstration.
-
-### Resource Management Strategies
-
-- Consumption-based hosting.
-- CPU-based machine learning inference.
-- No GPU requirement.
-- Scale-to-zero configuration.
-- Maximum replica count limited to one.
-- Public container registry access.
-- No dedicated Azure Container Registry requirement.
-- No separately exposed backend port.
-- Avoid unnecessary persistent log storage.
-- Resource tagging.
-- Temporary registry credentials revoked after publication.
-
-### Scaling Configuration
-
-| Setting | Value |
-|---|---:|
-| Minimum Replicas | 0 |
-| Maximum Replicas | 1 |
-| Cooldown Period | 300 seconds |
-| Polling Interval | 30 seconds |
-
-Scale-to-zero allows the application to release its running compute resources during inactivity.
-
-The application may experience a cold-start delay following an inactive period.
-
-### Cost Considerations
-
-The deployment uses an Azure for Students subscription and available Azure consumption allowances.
-
-Cloud resource usage remains subject to Azure pricing, subscription limits, available credits, and application traffic.
-
-The deployment is not guaranteed to remain permanently free.
-
-The replica limit reduces unnecessary scaling but does not constitute a spending cap.
-
----
-
-## 21. Project Structure
+## 18. Repository Structure
 
 ```text
 Network-Traffic-ML-Deployment/
+│
+├── .github/
+│   └── workflows/
+│       └── ci-cd.yml
 │
 ├── .streamlit/
 │   └── config.toml
 │
 ├── artifacts/
-│   ├── models/
-│   │   ├── rf_traffic_64.joblib
-│   │   └── rf_application_64.joblib
+│   ├── artifact_inventory.csv
+│   ├── model_metadata.json
+│   ├── sample_inputs.json
 │   │
 │   ├── metrics/
 │   │   ├── application_test_classification_report.csv
@@ -1150,9 +681,9 @@ Network-Traffic-ML-Deployment/
 │   │   ├── traffic_test_classification_report.csv
 │   │   └── traffic_test_confusion_matrix.csv
 │   │
-│   ├── artifact_inventory.csv
-│   ├── model_metadata.json
-│   └── sample_inputs.json
+│   └── models/
+│       ├── rf_application_64.joblib
+│       └── rf_traffic_64.joblib
 │
 ├── backend/
 │   ├── __init__.py
@@ -1182,19 +713,21 @@ Network-Traffic-ML-Deployment/
 
 ---
 
-## 22. Local Installation
+## 19. Local Installation
 
 ### Prerequisites
 
-- Git.
-- Python 3.13.
-- Python package manager.
-- Docker (optional for container execution).
+- Python 3.13
+- Git
+- pip
+
+Docker is required for containerized execution.
 
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/IFTIAHMED01/Network-Traffic-ML-Deployment.git
+git clone \
+  https://github.com/IFTIAHMED01/Network-Traffic-ML-Deployment.git
 
 cd Network-Traffic-ML-Deployment
 ```
@@ -1202,21 +735,19 @@ cd Network-Traffic-ML-Deployment
 ### Create a Virtual Environment
 
 ```bash
-python3.13 -m venv .venv
+python -m venv .venv
 ```
 
-### Activate the Environment
-
-Linux or macOS:
+Activate the virtual environment on Linux or macOS:
 
 ```bash
 source .venv/bin/activate
 ```
 
-Windows PowerShell:
+Activate the virtual environment on Windows PowerShell:
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+.venv\Scripts\Activate.ps1
 ```
 
 ### Install Dependencies
@@ -1231,19 +762,17 @@ python -m pip install -r requirements-lock.txt
 python -m pip check
 ```
 
-### Model Development Environment
+### Execute Automated Tests
 
-| Dependency | Version |
-|---|---|
-| Python | 3.13.18 |
-| NumPy | 2.1.3 |
-| Pandas | 2.3.3 |
-| Scikit-learn | 1.6.1 |
-| Joblib | 1.6.0 |
+```bash
+python -m pytest tests/ -v
+```
 
-The locked dependency file supports consistent execution of the application and serialized models.
+---
 
-### Start the Backend
+## 20. Run the Application Locally
+
+### Start the FastAPI Backend
 
 ```bash
 python -m uvicorn backend.main:app \
@@ -1251,7 +780,13 @@ python -m uvicorn backend.main:app \
   --port 8000
 ```
 
-### Start the Frontend
+Backend documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+### Start the Streamlit Frontend
 
 Open a second terminal, activate the virtual environment, and execute:
 
@@ -1259,289 +794,751 @@ Open a second terminal, activate the virtual environment, and execute:
 python -m streamlit run frontend/app.py
 ```
 
-### Application URLs
-
-Frontend:
+Frontend URL:
 
 ```text
 http://localhost:8501
 ```
 
-Backend:
+The dashboard should display:
 
 ```text
-http://localhost:8000
+Backend Online
 ```
 
-API Documentation:
-
-```text
-http://localhost:8000/docs
-```
+Ensure that the frontend is configured to communicate with the
+local backend if using a different port or non-default API configuration.
 
 ---
 
-## 23. Docker Execution Without Local Python Installation
+## 21. Docker Containerization
 
-Alternatively, the application can be executed directly using the published Docker image.
+The application is packaged using Docker to provide a consistent and
+reproducible execution environment.
 
-### Pull the Image
+The Docker image includes:
+
+- Python runtime.
+- Locked application dependencies.
+- FastAPI backend.
+- Streamlit frontend.
+- Trained Random Forest models.
+- Model metadata.
+- Sample input artifacts.
+- Streamlit configuration.
+- Application startup script.
+
+### Docker Configuration
+
+| Configuration | Value |
+|---|---|
+| Base Image | Python 3.13.18 Slim |
+| Application Working Directory | `/app` |
+| Application User | `appuser` |
+| Frontend Port | 8501 |
+| Platform | Linux AMD64 |
+
+The application runs as a non-root user inside the container.
+
+### Docker Build
 
 ```bash
-docker pull ghcr.io/iftiahmed01/network-traffic-ml:1.0
+docker build -t network-traffic-ml:1.0 .
 ```
 
-### Run the Application
+### Docker Run
 
 ```bash
 docker run -d \
   --name network-traffic-ml \
   -p 8501:8501 \
-  ghcr.io/iftiahmed01/network-traffic-ml:1.0
+  network-traffic-ml:1.0
 ```
 
-### Access the Application
+Open:
 
 ```text
 http://localhost:8501
 ```
 
-This approach does not require retraining the machine learning models or manually installing Python dependencies.
+### Check Container Status
 
-### Stop and Remove the Local Container
+```bash
+docker ps
+```
+
+### View Container Logs
+
+```bash
+docker logs network-traffic-ml
+```
+
+### Monitor Container Resources
+
+```bash
+docker stats network-traffic-ml
+```
+
+### Check Frontend Health
+
+```bash
+curl --fail http://localhost:8501/_stcore/health
+```
+
+### Stop and Remove Local Container
 
 ```bash
 docker stop network-traffic-ml
-
 docker rm network-traffic-ml
+```
+
+### Containerization Files
+
+- [Dockerfile](Dockerfile)
+- [Docker Ignore Configuration](.dockerignore)
+- [Startup Script](start.sh)
+- [Locked Dependencies](requirements-lock.txt)
+
+---
+
+## 22. GitHub Container Registry
+
+The Docker image is published to GitHub Container Registry (GHCR).
+
+### Container Registry
+
+```text
+ghcr.io/iftiahmed01/network-traffic-ml
+```
+
+### Initial Release Image
+
+```text
+ghcr.io/iftiahmed01/network-traffic-ml:1.0
+```
+
+### Pull the Initial Release
+
+```bash
+docker pull ghcr.io/iftiahmed01/network-traffic-ml:1.0
+```
+
+### Run the Published Release
+
+```bash
+docker run --rm \
+  -p 8501:8501 \
+  ghcr.io/iftiahmed01/network-traffic-ml:1.0
+```
+
+### Container Versioning
+
+The initial cloud deployment used the manually published `1.0` image.
+
+The CI/CD pipeline subsequently publishes commit-specific Docker images
+using the complete GitHub commit SHA.
+
+```text
+ghcr.io/iftiahmed01/network-traffic-ml:<commit-sha>
+```
+
+Commit-specific tags improve deployment traceability by associating
+application images with their corresponding source code revisions.
+
+### Container Registry Package
+
+[Network Traffic ML Container Package](https://github.com/users/IFTIAHMED01/packages/container/package/network-traffic-ml)
+
+---
+
+## 23. Microsoft Azure Cloud Deployment
+
+The application is deployed using Microsoft Azure Container Apps.
+
+Azure Container Apps provides a managed container hosting environment
+that supports application deployment, HTTPS ingress, revision management,
+and automatic scaling.
+
+The initial application deployment was completed through the Azure Portal.
+
+Subsequent application deployments are automated through GitHub Actions.
+
+### Azure Deployment Architecture
+
+```mermaid
+flowchart TD
+    A[GitHub Repository] --> B[Docker Container Image]
+    B --> C[GitHub Container Registry]
+    C --> D[Azure Container Apps]
+
+    subgraph Azure Container
+        E[FastAPI Backend]
+        F[Random Forest Model Artifacts]
+        G[Streamlit Frontend]
+
+        G <--> E
+        E <--> F
+    end
+
+    D --> G
+    G --> H[Public HTTPS Endpoint]
+    H --> I[End User]
+```
+
+### Azure Resource Configuration
+
+| Configuration | Value |
+|---|---|
+| Cloud Provider | Microsoft Azure |
+| Hosting Service | Azure Container Apps |
+| Subscription Type | Azure for Students |
+| Resource Group | `network-traffic-ml-rg` |
+| Container App | `network-traffic-ml` |
+| Container Apps Environment | `network-traffic-ml-env` |
+| Deployment Region | Central India |
+| Workload Profile | Consumption |
+| Container Registry | GitHub Container Registry |
+| Container Platform | Linux AMD64 |
+| Public Ingress | Enabled |
+| Ingress Type | HTTP |
+| Target Port | 8501 |
+| Insecure Connections | Not Allowed |
+| Minimum Replicas | 0 |
+| Maximum Replicas | 1 |
+| Deployment Status | Successful |
+
+### Live Application Endpoint
+
+https://network-traffic-ml.delightfulsky-4846eca9.centralindia.azurecontainerapps.io
+
+---
+
+## 24. Cloud Scaling and Resource Management
+
+The Azure Container App uses consumption-based resource allocation.
+
+The application is configured with a minimum replica count of zero and
+a maximum replica count of one to limit unnecessary resource consumption
+for a portfolio demonstration.
+
+### Scaling Configuration
+
+| Setting | Value |
+|---|---:|
+| Minimum Replicas | 0 |
+| Maximum Replicas | 1 |
+| Cooldown Period | 300 seconds |
+| Polling Interval | 30 seconds |
+
+Scaling to zero allows the application to reduce compute usage when
+there is no active workload.
+
+The first request following a period of inactivity may experience a
+cold-start delay while the application container initializes.
+
+Actual cloud resource consumption depends on application traffic,
+execution duration, resource allocation, and Azure pricing.
+
+---
+
+## 25. Continuous Integration and Continuous Deployment
+
+The project implements a complete CI/CD workflow using GitHub Actions,
+GitHub Container Registry, Microsoft Entra ID, and Azure Container Apps.
+
+The pipeline automatically verifies application changes, publishes a
+versioned Docker image, and deploys the updated application to Azure.
+
+### CI/CD Workflow Status
+
+[![CI/CD Pipeline](https://github.com/IFTIAHMED01/Network-Traffic-ML-Deployment/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/IFTIAHMED01/Network-Traffic-ML-Deployment/actions/workflows/ci-cd.yml)
+
+### Workflow Configuration
+
+[GitHub Actions CI/CD Workflow](.github/workflows/ci-cd.yml)
+
+### CI/CD Architecture
+
+```mermaid
+flowchart TD
+    A[Developer Pushes Code to GitHub] --> B[GitHub Actions Trigger]
+
+    B --> C[Configure Python Environment]
+    C --> D[Install Locked Dependencies]
+    D --> E[Dependency Compatibility Check]
+    E --> F[Execute 21 API Tests]
+
+    F --> G{All Tests Passed?}
+
+    G -->|No| H[Pipeline Fails]
+    G -->|Yes| I[Build Docker Image]
+
+    I --> J[Tag Image with Git Commit SHA]
+    J --> K[Publish Image to GHCR]
+
+    K --> L[Authenticate with Azure Using OIDC]
+    L --> M[Update Azure Container App]
+    M --> N[Verify Active Revision and Image]
+    N --> O[Verify Live Application Health]
+
+    O --> P{Verification Successful?}
+    P -->|No| H
+    P -->|Yes| Q[Deployment Completed]
+
+    Q --> R[Live Azure Application]
 ```
 
 ---
 
-## 24. Application Usage
+## 26. CI/CD Pipeline Stages
 
-### Traffic Classification
+The workflow consists of three dependent jobs.
 
-1. Open the application.
-2. Select Traffic Classification.
-3. Choose an available input method.
-4. Load the sample input or provide numerical network flow features.
-5. Click Run Classification.
-6. Review the predicted traffic category.
-7. Inspect prediction confidence and class probabilities.
+### Stage 1 — Automated API Testing
 
-### Application Classification
+This stage implements continuous integration.
 
-1. Select Application Classification.
-2. Load or modify the network flow features.
-3. Click Run Classification.
-4. Review the predicted application category.
-5. Inspect the probability distribution.
+The workflow:
 
-### CSV Input
+1. Checks out the GitHub repository.
+2. Configures the Python environment.
+3. Restores the dependency cache when available.
+4. Installs locked application dependencies.
+5. Verifies dependency compatibility.
+6. Executes the automated API test suite.
 
-The CSV input should follow the required numerical feature schema.
+The Docker build and deployment jobs depend on successful test execution.
 
-The application expects the features associated with the selected classification model.
+### Stage 2 — Docker Build and GHCR Publication
 
-Feature names and numerical values must comply with the model input requirements.
+This stage creates the deployable application image.
 
-### Result Interpretation
+The workflow:
 
-The application provides:
+1. Checks out the repository.
+2. Authenticates with GitHub Container Registry.
+3. Builds the Docker image using Docker Buildx.
+4. Targets the Linux AMD64 platform.
+5. Tags the image using the complete Git commit SHA.
+6. Publishes the image to GHCR.
+7. Removes temporary registry authentication information.
 
-- Predicted class.
-- Estimated prediction confidence.
-- Individual class probabilities.
-- Number of input features.
-- Historical held-out test performance metrics.
+The published image contains the tested application source code,
+dependencies, and trained model artifacts.
 
-The displayed model performance metrics represent the original testing experiment rather than the accuracy of an individual prediction.
+### Stage 3 — Azure Cloud Deployment
 
----
+This stage implements continuous deployment.
 
-## 25. Limitations
+The workflow:
 
-- The application uses pretrained Random Forest classifiers rather than the original ET-BERT transformer model.
-- The application requires structured network flow features and does not directly classify raw packet capture files.
-- Model performance depends on the characteristics and quality of the training dataset.
-- Dataset-specific patterns may not generalize to all real-world network environments.
-- Predicted probabilities are estimates and are not guaranteed to be calibrated.
-- Application classification remains more challenging than traffic classification.
-- The public deployment is intended as a demonstration rather than a production cybersecurity monitoring system.
-- The application may experience cold-start delays because of scale-to-zero hosting.
-- Cloud availability depends on the Azure subscription and available resources.
-- Additional production-oriented security, monitoring, and load testing would be required for enterprise use.
-- Serialized Joblib artifacts should only be loaded from trusted sources.
+1. Authenticates with Microsoft Azure using OIDC.
+2. Configures the Azure Container Apps CLI extension.
+3. Updates the Azure Container App with the published Docker image.
+4. Verifies that an active revision uses the expected image.
+5. Confirms that the active revision receives 100% of application traffic.
+6. Executes an HTTP health check against the live application.
+7. Reports successful deployment completion.
 
----
+### Pipeline Execution Summary
 
-## 26. Key Achievements
-
-- Processed 141,530 network traffic records.
-- Evaluated 79 original numerical features.
-- Removed 15 constant numerical features.
-- Evaluated full and reduced feature sets.
-- Recovered 10 selected features for each classification task.
-- Trained and compared four Random Forest models.
-- Selected two optimized models for deployment.
-- Achieved 98.69% traffic classification test accuracy.
-- Achieved 90.40% application classification test accuracy.
-- Exported and verified machine learning deployment artifacts.
-- Developed a FastAPI inference backend.
-- Developed an interactive Streamlit frontend.
-- Successfully passed 21 automated API tests.
-- Containerized the complete application using Docker.
-- Published the Docker image to GitHub Container Registry.
-- Successfully deployed the application to Microsoft Azure Container Apps.
-- Verified both classification tasks through the live cloud application.
-- Implemented consumption-based resource management and scale-to-zero configuration.
+| Job | Purpose | Result |
+|---|---|---|
+| Automated API Testing | Validate backend functionality | Passed |
+| Docker Build and GHCR Publication | Build and publish container image | Passed |
+| Azure Cloud Deployment | Deploy and verify application | Passed |
 
 ---
 
-## 27. Skills Demonstrated
+## 27. Workflow Triggers
 
-### Machine Learning and Data Science
+The CI/CD workflow supports three execution methods.
 
-- Supervised Machine Learning.
-- Random Forest Classification.
-- Feature Engineering.
-- Mutual Information.
-- Feature Importance Analysis.
-- Model Evaluation.
-- Model Selection.
-- Data Preprocessing.
-- Statistical Analysis.
-- Model Serialization.
+| Trigger | Behavior |
+|---|---|
+| Push to `main` | Testing, image publication, and deployment |
+| Pull request targeting `main` | Automated testing |
+| Manual workflow execution | Execute workflow, with deployment restricted to `main` |
 
-### Software Development
+Markdown-only documentation changes are excluded from automatic
+push and pull-request workflow execution.
 
-- Python Programming.
-- Backend Development.
-- REST API Development.
-- FastAPI.
-- Streamlit.
-- Request Validation.
-- Error Handling.
-- Software Documentation.
+This avoids unnecessary application builds and cloud deployments
+when only Markdown documentation is modified.
 
-### Software Quality Assurance
+### Manually Execute the Pipeline
 
-- Automated Testing.
-- API Testing.
-- Pytest.
-- Functional Testing.
-- Input Validation Testing.
-- Negative Testing.
-- Regression Verification.
-- Test Report Generation.
-
-### Cloud Computing and Deployment
-
-- Docker.
-- Containerization.
-- GitHub Container Registry.
-- Microsoft Azure.
-- Azure Container Apps.
-- Cloud Deployment.
-- Cloud Resource Management.
-- Application Ingress.
-- Container Scaling.
-- Cost Optimization.
-- Machine Learning Model Deployment.
-
-### Development Tools
-
-- Git.
-- GitHub.
-- GitHub Codespaces.
-- Kaggle.
-- Python Virtual Environments.
-- Dependency Management.
+1. Open the repository on GitHub.
+2. Navigate to the Actions tab.
+3. Select Network Traffic ML CI/CD.
+4. Click Run workflow.
+5. Select the main branch.
+6. Execute the workflow.
 
 ---
 
-## 28. Future Improvements
+## 28. Secure Azure Authentication
+
+The GitHub Actions pipeline authenticates with Microsoft Azure through
+OpenID Connect (OIDC) and Microsoft Entra ID.
+
+OIDC allows GitHub Actions to obtain short-lived Azure access tokens
+without requiring a long-lived Azure client secret.
+
+### Authentication Components
+
+| Component | Purpose |
+|---|---|
+| Microsoft Entra ID | Cloud identity management |
+| App Registration | Pipeline application identity |
+| Federated Identity Credential | Trust relationship with GitHub Actions |
+| OIDC | Short-lived token-based authentication |
+| Azure RBAC | Resource-level authorization |
+| GitHub Actions Secrets | Store Azure identity configuration values |
+
+### Authentication Flow
+
+```mermaid
+flowchart TD
+    A[GitHub Actions Workflow] --> B[GitHub OIDC Identity Token]
+    B --> C[Microsoft Entra ID]
+    C --> D[Validate Federated Identity]
+    D --> E[Issue Temporary Azure Access Token]
+    E --> F[Azure RBAC Authorization]
+    F --> G[Azure Container App Deployment]
+```
+
+### Repository Secrets
+
+The following repository secrets are used by the GitHub Actions workflow.
+
+| Secret Name | Purpose |
+|---|---|
+| `AZURE_CLIENT_ID` | Microsoft Entra application client ID |
+| `AZURE_TENANT_ID` | Microsoft Entra directory tenant ID |
+| `AZURE_SUBSCRIPTION_ID` | Azure subscription identifier |
+
+The workflow uses the GitHub-provided temporary `GITHUB_TOKEN`
+for authenticated GitHub Container Registry publication.
+
+Actual credential values are not included in the source code or
+project documentation.
+
+### Security Controls
+
+- Federated OIDC authentication.
+- Short-lived Azure access tokens.
+- Resource-scoped Azure role-based access control.
+- Restricted GitHub Actions permissions.
+- Temporary GHCR authentication.
+- Non-root Docker container execution.
+- HTTPS-enabled application access.
+- Automated validation before deployment.
+
+---
+
+## 29. Automated Deployment Verification
+
+The CI/CD workflow performs post-deployment checks to confirm that
+Azure is serving the expected application version.
+
+### Revision Verification
+
+The workflow checks:
+
+- Whether an Azure revision is active.
+- Whether the revision uses the expected commit-specific Docker image.
+- Whether the revision receives 100% of application traffic.
+
+The verification logic checks the actual deployed image rather than
+depending on a predetermined Azure revision name.
+
+This supports the application's revision naming behavior and prevents
+incorrect verification failures caused by revision-name mismatches.
+
+### Live Application Health Verification
+
+Following revision verification, the workflow executes an HTTP health
+check against the Streamlit application.
+
+```text
+/_stcore/health
+```
+
+The health verification uses retry handling to accommodate temporary
+startup delays associated with cloud container initialization.
+
+The workflow reports success only after the deployment verification
+and application health check complete successfully.
+
+The Streamlit health check verifies frontend service availability.
+Backend inference functionality is validated through the automated
+API tests and separate manual end-to-end classification checks.
+
+---
+
+## 30. Deployment Validation Results
+
+The complete cloud deployment and CI/CD workflow were successfully
+validated.
+
+### Automated Verification
+
+| Verification | Result |
+|---|---|
+| Python Dependency Compatibility | Passed |
+| Automated API Tests | 21/21 Passed |
+| Docker Image Build | Passed |
+| GHCR Image Publication | Passed |
+| Microsoft Azure Authentication | Passed |
+| Azure Container Update | Passed |
+| Active Revision Verification | Passed |
+| Live Application Health Check | Passed |
+| Complete CI/CD Workflow | Passed |
+
+### Manual End-to-End Verification
+
+| Verification | Result |
+|---|---|
+| Public Azure Website Availability | Passed |
+| Streamlit Frontend Loading | Passed |
+| FastAPI Backend Connectivity | Passed |
+| Traffic Classification | Passed |
+| Application Classification | Passed |
+
+The successfully deployed application is accessible through its public
+Azure HTTPS endpoint.
+
+---
+
+## 31. Project Development Lifecycle
+
+The project was implemented through an end-to-end development lifecycle
+covering machine learning, software engineering, cloud deployment,
+and DevOps.
+
+| Phase | Development Component | Status |
+|---:|---|---|
+| 1 | Project Planning and Repository Setup | Complete |
+| 2 | Data Preparation | Complete |
+| 3 | Data Preprocessing | Complete |
+| 4 | Feature Engineering | Complete |
+| 5 | Random Forest Model Development | Complete |
+| 6 | Model Optimization and Evaluation | Complete |
+| 7 | Model Serialization and Artifact Management | Complete |
+| 8 | FastAPI Backend Development | Complete |
+| 9 | Streamlit Frontend Development | Complete |
+| 10 | Automated API Testing | Complete |
+| 11 | Docker Containerization | Complete |
+| 12 | Microsoft Azure Cloud Deployment | Complete |
+| 13 | Automated CI/CD Implementation | Complete |
+
+These phases summarize the major components of the completed
+project development lifecycle.
+
+---
+
+## 32. Reproducibility
+
+The project incorporates several mechanisms to support reproducibility.
+
+- Version-controlled source code.
+- Documented model optimization notebook.
+- Serialized machine learning models.
+- Model metadata and feature definitions.
+- Sample classification inputs.
+- Recorded model evaluation results.
+- Locked Python dependencies.
+- Automated software tests.
+- Docker containerization.
+- Commit-specific container image tags.
+- Automated CI/CD deployment.
+- Cloud deployment configuration documentation.
+
+The repository allows the application to be executed locally or through
+its published Docker container without requiring model retraining.
+
+---
+
+## 33. Project Limitations
+
+The project is designed as a machine learning deployment and portfolio
+demonstration rather than a production network monitoring platform.
+
+Current limitations include:
+
+- Classification performance depends on the training dataset.
+- Model predictions may be affected by changes in traffic distribution.
+- Confidence scores are not guaranteed to represent calibrated
+  probabilities.
+- The application expects network-flow feature inputs rather than
+  performing live packet capture.
+- Azure scale-to-zero configuration may introduce cold-start latency.
+- The application does not currently implement automated model retraining.
+- Production-scale load testing and enterprise monitoring are outside
+  the current project scope.
+
+---
+
+## 34. Future Improvements
 
 Potential future enhancements include:
 
-- Automated build, testing, and deployment workflows.
-- Continuous Integration and Continuous Deployment.
-- Model versioning and systematic experiment tracking.
-- Production-oriented monitoring and alerting.
-- API authentication and rate limiting.
-- Load testing and performance benchmarking.
-- Model drift monitoring.
-- Batch prediction support.
-- Improved application classification performance.
-- Probability calibration.
-- Additional classification algorithms.
-- Expanded real-world dataset evaluation.
+- Live network packet capture and feature extraction.
+- Real-time network-flow classification.
+- Automated model retraining.
+- Model registry integration.
+- Experiment tracking using MLflow.
+- Model drift and data drift detection.
+- Prediction probability calibration.
+- Expanded automated frontend testing.
+- Performance and load testing.
+- Centralized application monitoring.
+- Structured production logging.
+- Model explainability using SHAP.
+- Additional machine learning and deep learning model comparisons.
+- Infrastructure as Code using Terraform or Bicep.
+- Advanced deployment strategies and automated rollback.
+- Enterprise-grade application authentication and rate limiting.
 
-These enhancements are outside the scope of the current completed deployment.
-
----
-
-## 29. References
-
-### Dataset
-
-Canadian Institute for Cybersecurity, University of New Brunswick.
-
-[CIC-Darknet2020 Dataset](https://www.unb.ca/cic/datasets/darknet2020.html)
-
-### ET-BERT
-
-[Original ET-BERT Repository](https://github.com/linwhitehat/ET-BERT)
-
-### Technical Documentation
-
-- [Scikit-learn](https://scikit-learn.org/)
-- [FastAPI](https://fastapi.tiangolo.com/)
-- [Streamlit](https://docs.streamlit.io/)
-- [Pytest](https://docs.pytest.org/)
-- [Docker](https://docs.docker.com/)
-- [GitHub Container Registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
-- [Microsoft Azure Container Apps](https://learn.microsoft.com/en-us/azure/container-apps/)
+The existing CI/CD pipeline and Azure deployment are already implemented.
 
 ---
 
-## 30. Author
+## 35. Skills Demonstrated
+
+### Machine Learning and Data Science
+
+- Supervised machine learning.
+- Multiclass classification.
+- Random Forest classification.
+- Data preprocessing.
+- Feature engineering.
+- Model optimization.
+- Model evaluation.
+- Confusion matrix analysis.
+- Classification metrics.
+- Model serialization.
+- Model inference.
+
+### Software Engineering
+
+- Python application development.
+- REST API development.
+- FastAPI.
+- Streamlit.
+- Input validation.
+- Backend and frontend integration.
+- Error handling.
+- Dependency management.
+- Technical documentation.
+
+### Software Quality Assurance
+
+- Automated API testing.
+- pytest.
+- Functional testing.
+- Negative testing.
+- Input validation testing.
+- Regression testing.
+- Automated test reporting.
+
+### Cloud Computing and DevOps
+
+- Microsoft Azure.
+- Azure Container Apps.
+- Microsoft Entra ID.
+- OpenID Connect authentication.
+- Azure role-based access control.
+- Azure CLI.
+- Docker.
+- Docker Buildx.
+- GitHub Container Registry.
+- GitHub Actions.
+- Continuous Integration.
+- Continuous Deployment.
+- Container image versioning.
+- Cloud application deployment.
+- Application health verification.
+- Cloud resource management.
+
+---
+
+## 36. Project Status
+
+**Completed — Cloud Deployed with Automated CI/CD**
+
+The project successfully integrates:
+
+- Machine learning model development.
+- Random Forest optimization.
+- Backend API development.
+- Interactive frontend development.
+- Automated software testing.
+- Docker containerization.
+- Container registry publication.
+- Microsoft Azure cloud deployment.
+- Secure federated cloud authentication.
+- Automated continuous integration and continuous deployment.
+
+### Final Results
+
+| Component | Final Result |
+|---|---|
+| Traffic Classification Accuracy | 98.69% |
+| Traffic Classification Macro F1 Score | 97.07% |
+| Application Classification Accuracy | 90.40% |
+| Deployed Machine Learning Models | 2 |
+| Input Features per Model | 64 |
+| Automated API Tests | 21/21 Passed |
+| Docker Containerization | Successful |
+| Azure Cloud Deployment | Successful |
+| CI/CD Pipeline | Successful |
+| Live Application Verification | Successful |
+
+---
+
+## 37. Author
 
 **Ifti Ahmed**
 
-Interests:
+Portfolio project demonstrating the integration of machine learning,
+software engineering, software quality assurance, cloud computing,
+and DevOps practices.
 
-- Software Engineering
-- Machine Learning
-- Data Analytics
-- Software Quality Assurance
-- Cloud Computing
-- Cybersecurity
-
-[GitHub](https://github.com/IFTIAHMED01) |
-[LinkedIn](https://www.linkedin.com/in/ifti-ahmed/) |
-[Live Application](https://network-traffic-ml.delightfulsky-4846eca9.centralindia.azurecontainerapps.io)
+- GitHub: [IFTIAHMED01](https://github.com/IFTIAHMED01)
+- Project Repository: [Network Traffic ML Deployment](https://github.com/IFTIAHMED01/Network-Traffic-ML-Deployment)
+- Live Application: [Network Traffic Intelligence](https://network-traffic-ml.delightfulsky-4846eca9.centralindia.azurecontainerapps.io)
 
 ---
 
-## Project Status
+## 38. Useful Project Links
 
-| Development Phase | Status |
+| Resource | Link |
 |---|---|
-| Research and Dataset Preparation | Completed |
-| Data Preprocessing | Completed |
-| Feature Engineering | Completed |
-| Random Forest Model Optimization | Completed |
-| Model Selection and Evaluation | Completed |
-| Model Export and Verification | Completed |
-| Backend Development | Completed |
-| Frontend Development | Completed |
-| Automated Testing | Completed |
-| Docker Containerization | Completed |
-| GitHub Container Registry Publication | Completed |
-| Microsoft Azure Cloud Deployment | Completed |
-| Live Application Verification | Completed |
-| Cloud Scaling Configuration | Completed |
+| Live Application | [Open Application](https://network-traffic-ml.delightfulsky-4846eca9.centralindia.azurecontainerapps.io) |
+| Source Code | [GitHub Repository](https://github.com/IFTIAHMED01/Network-Traffic-ML-Deployment) |
+| CI/CD Pipeline | [GitHub Actions](https://github.com/IFTIAHMED01/Network-Traffic-ML-Deployment/actions) |
+| Workflow Configuration | [ci-cd.yml](.github/workflows/ci-cd.yml) |
+| Container Registry | [GHCR Package](https://github.com/users/IFTIAHMED01/packages/container/package/network-traffic-ml) |
+| Model Optimization | [Jupyter Notebook](notebooks/darknet-ml-model-optimization.ipynb) |
+| Model Performance | [Evaluation Metrics](artifacts/metrics/) |
+| Automated Tests | [Test Suite](tests/test_api.py) |
+| Test Reports | [Test Reports](reports/) |
 
-**Current Status: Successfully deployed and operational on Microsoft Azure Container Apps.**
+---
+
+## Acknowledgements
+
+This project uses open-source technologies including Python,
+Scikit-learn, FastAPI, Streamlit, NumPy, Pandas, Joblib, pytest,
+and Docker.
+
+GitHub, GitHub Actions, GitHub Container Registry, and Microsoft Azure
+provide the development, automation, container publication, and
+cloud deployment infrastructure.
+
+---
+
+**End-to-End Machine Learning | Software Engineering | Software Testing |
+Cloud Computing | MLOps | DevOps**
