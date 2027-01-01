@@ -1,17 +1,3 @@
-# Network Traffic ML Deployment
-# Automated Continuous Integration and Deployment
-#
-# Author: Ifti Ahmed
-#
-# Pipeline workflow:
-# 1. Install Python dependencies.
-# 2. Execute automated API tests.
-# 3. Build the Docker container image.
-# 4. Publish the image to GitHub Container Registry.
-# 5. Authenticate with Azure using OpenID Connect.
-# 6. Deploy a new Azure Container Apps revision.
-# 7. Verify deployment and application availability.
-
 name: Network Traffic ML CI/CD
 
 on:
@@ -41,17 +27,13 @@ env:
 
 jobs:
 
-  # ==================================================
-  # STAGE 1: CONTINUOUS INTEGRATION
-  # ==================================================
-
+  # Stage 1: Continuous Integration
   test:
     name: Automated API Testing
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
     steps:
-
       - name: Checkout repository
         uses: actions/checkout@v6
 
@@ -73,10 +55,7 @@ jobs:
         run: python -m pytest tests/ -v
 
 
-  # ==================================================
-  # STAGE 2: CONTAINER BUILD AND PUBLICATION
-  # ==================================================
-
+  # Stage 2: Docker Build and Registry Publication
   build:
     name: Docker Build and GHCR Publication
     needs: test
@@ -90,7 +69,6 @@ jobs:
       packages: write
 
     steps:
-
       - name: Checkout repository
         uses: actions/checkout@v6
 
@@ -116,10 +94,7 @@ jobs:
         run: docker logout ghcr.io
 
 
-  # ==================================================
-  # STAGE 3: CONTINUOUS DEPLOYMENT
-  # ==================================================
-
+  # Stage 3: Continuous Deployment
   deploy:
     name: Azure Cloud Deployment
     needs: build
@@ -133,7 +108,6 @@ jobs:
       id-token: write
 
     steps:
-
       - name: Authenticate with Microsoft Azure
         uses: azure/login@v3
         with:
@@ -158,24 +132,25 @@ jobs:
 
       - name: Verify new Azure revision
         run: |
-          EXPECTED="${AZURE_CONTAINER_APP}--gh-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          EXPECTED_IMAGE="$IMAGE_NAME:$GITHUB_SHA"
 
           for attempt in {1..30}; do
-            READY=$(az containerapp show \
+            MATCH=$(az containerapp revision list \
               --name "$AZURE_CONTAINER_APP" \
               --resource-group "$AZURE_RESOURCE_GROUP" \
-              --query properties.latestReadyRevisionName \
+              --query "length([?properties.active && properties.trafficWeight == \`100\` && contains(properties.template.containers[].image, '$EXPECTED_IMAGE')])" \
               --output tsv)
 
-            if [ "$READY" = "$EXPECTED" ]; then
-              echo "New revision is ready."
+            if [ "$MATCH" = "1" ]; then
+              echo "Correct container image is deployed."
               exit 0
             fi
 
+            echo "Waiting for deployment: attempt $attempt"
             sleep 10
           done
 
-          echo "Deployment readiness verification failed."
+          echo "Deployment verification failed."
           exit 1
 
       - name: Verify live application health
