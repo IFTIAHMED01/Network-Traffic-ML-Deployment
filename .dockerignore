@@ -1,0 +1,39 @@
+# Version control
+.git/
+.github/
+
+# Virtual environments
+.venv/
+venv/
+
+# Python generated files
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Testing cache
+.pytest_cache/
+
+# Development files
+.vscode/
+.devcontainer/
+
+# Training notebooks and test evidence
+notebooks/
+tests/
+reports/
+
+# Duplicate deployment archive
+Darknet_ML_Deployment.zip
+
+# Local credentials and environment files
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Other temporary files
+*.log
+.DS_Store

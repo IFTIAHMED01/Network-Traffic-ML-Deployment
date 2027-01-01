@@ -1,0 +1,13 @@
+# Network Traffic Intelligence
+# Streamlit application configuration
+
+[theme]
+base = "light"
+primaryColor = "#123B60"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#172B4D"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
